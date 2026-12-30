@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="生日快乐">
+<meta name="theme-color" content="#f1d2cc">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>生日快乐</title>
+<style>
+:root{--ink:#6e4638;--line:#936654;--pink:#f1d2cc;--cake:#e5c89c;--sun:#fbe298;--card:#fffdf9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:ui-rounded,"Yuanti SC","PingFang SC",sans-serif;color:var(--ink);min-height:100vh;
+padding:calc(16px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom));max-width:520px;margin:auto}
+#bg{position:fixed;inset:0;z-index:-1;background:var(--b) center/cover}
+header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+header img{width:72px;height:72px;border-radius:22px;border:3px solid var(--line)}
+h1{font-size:26px;flex:1}
+h2{font-size:20px}
+.box{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px;margin-bottom:12px;box-shadow:0 5px 0 var(--line)}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.pic{width:60px;height:60px;border-radius:50%;object-fit:cover;background:var(--pink);display:grid;place-items:center;font-size:26px;flex:none;border:2px solid var(--line)}
+.grow{flex:1;min-width:0;word-break:break-word}
+small{display:block;font-size:13px;opacity:.8}
+.days{background:var(--sun);border-radius:14px;padding:6px 10px;text-align:center;font-weight:700;white-space:nowrap}
+button,.btn{font:inherit;color:inherit;border:3px solid var(--line);border-radius:18px;background:var(--card);padding:10px 14px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button.main{background:var(--pink)}
+#add{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));box-shadow:0 5px 0 var(--line);width:200px}
+input,textarea,select{font:inherit;font-size:16px;color:inherit;width:100%;border:2px solid var(--cake);border-radius:12px;padding:9px;background:#fff;margin:4px 0 12px}
+input[type=checkbox]{width:auto;margin-right:6px}
+dialog{width:min(94vw,480px);max-height:88vh;margin:auto;border:3px solid var(--line);border-radius:24px;padding:18px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#4a2f2788}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.checks label{display:inline-block;margin:0 14px 10px 0}
+#splash{position:fixed;inset:0;background:#fff;z-index:9;display:grid;place-items:center;transition:opacity .4s}
+#splash img{width:min(100%,520px)}
+</style></head><body>
+<div id="splash"><img src="icon-cover.png" alt="生日快乐"></div>
+<div id="bg"></div>
+<header><img src="icon-192.png" alt=""><h1>生日小本本</h1><button id="set" aria-label="设置">⚙️</button></header>
+<div id="today"></div>
+<input id="q" type="search" placeholder="搜索名字或关系">
+<main id="list"></main>
+<button id="add" class="main">＋ 添加生日</button>
+<dialog id="dlg"></dialog>
+<script src="app.js"></script>
+</body></html>
